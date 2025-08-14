@@ -1,5 +1,7 @@
 import logo from '../../images/jugador.png'
+import UserCard from '../usercard/UserCard'
 import './Section.css'
+
 
 const users = [
   {id:1, name:'Edwin Lojo', description: 'Desarrollador FullStack', image:logo},
@@ -8,23 +10,13 @@ const users = [
 ]
 
 function Section() {
-
-  const handleClick=(event)=> {
-    console.log (event)
-  }
-
   return (
     <div className='section'>
       {
       users.map((user)=>{
         return (
-        <div className='card' key={user.id}>
-          <img className= 'img'src={user.image} alt={user.name}/>
-          <h1>{user.name}</h1>
-          <p>{user.description}</p>
-          <button onClick={handleClick}>Agregar</button>
-        </div>
-        )
+          <UserCard key={user.id} user={user}/>
+        ) 
       }       
       )} 
     </div>
